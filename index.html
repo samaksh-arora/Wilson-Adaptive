@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wilson Adaptive – Accessible Portable Showers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      /* Modern, calm palette */
+      --teal: #0f766e;
+      --teal-soft: #d1f7f2;
+      --ink: #0f172a;
+      --muted: #6b7280;
+      --peach: #f97360;
+      --surface: #f9fafb;
+      --border: #e5e7eb;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      background: #000;
+      color: #fff;
+      padding: 8px 12px;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 8px; }
+
+    .utility-bar {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 10px 7vw;
+      background: #ecfeff;
+      font-size: 0.95rem;
+    }
+
+    .utility-bar a {
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .utility-bar a:hover,
+    .utility-bar a:focus-visible { text-decoration: underline; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #ffffffdd;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .main-header {
+      padding: 14px 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    nav[aria-label="Main"] ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      font-size: 1rem;
+    }
+
+    nav[aria-label="Main"] a,
+    nav[aria-label="Main"] button {
+      background: none;
+      border: none;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    nav[aria-label="Main"] a:hover,
+    nav[aria-label="Main"] a:focus-visible,
+    nav[aria-label="Main"] button:hover,
+    nav[aria-label="Main"] button:focus-visible {
+      color: var(--teal);
+    }
+
+    .hero-shell {
+      background: radial-gradient(circle at top, #ccfbf1, #e5e7eb 60%);
+      padding: 32px 0 60px;
+      text-align: center;
+    }
+
+    .hero-tagline {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-tagline strong { color: var(--teal); }
+
+    .hero-card {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    .hero-media {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-banner {
+      background: #ffffff;
+      color: var(--ink);
+      text-align: center;
+      padding: 14px 18px 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-banner span {
+      background: linear-gradient(90deg, var(--teal), var(--peach));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 24px 22px;
+    }
+
+    .hero-bottom p {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 0.97rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible { background: #0d4f4a; }
+
+    main {
+      padding: 56px 7vw 72px;
+      background: var(--surface);
+    }
+
+    section { margin-bottom: 60px; }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: var(--teal);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      max-width: 680px;
+      color: var(--muted);
+      margin-bottom: 26px;
+      font-size: 0.96rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 18px 18px 20px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      list-style: disc;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .team-card {
+      text-align: left;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px 18px 20px;
+      background: #ffffff;
+    }
+
+    .team-name {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .team-role {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .team-photo {
+      width: 100%;
+      height: 160px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .story {
+      max-width: 780px;
+    }
+
+    .story p {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 7vw 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #f1f5f9;
+    }
+
+    footer a { color: var(--teal); }
+
+    .nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 999px;
+  margin: 3px 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* mobile tweaks */
+@media (max-width: 768px) {
+  .main-header {
+    padding-inline: 16px;
+  }
+
+  nav[aria-label="Main"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  nav[aria-label="Main"] ul {
+    flex-direction: column;
+    padding: 10px 16px 14px;
+    gap: 8px;
+  }
+
+  nav[aria-label="Main"].nav-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* hero + spacing */
+  .hero-card {
+    margin: 0 12px;
+    border-radius: 18px;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    padding-inline: 16px;
+  }
+}
+
+
+    @media (max-width: 768px) {
+      .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav[aria-label="Main"] ul {
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 0.96rem;
+      }
+
+      .hero-card { margin: 0 16px; }
+      main { padding-inline: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="utility-bar">
+    <a href="#wat-shower">WAT Shower</a>
+    <a href="/admin">Admin Login</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+<header>
+  <div class="main-header">
+    <div class="brand">Wilson Adaptive Technologies</div>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="visually-hidden">Toggle navigation</span>
+    </button>
+
+    <nav aria-label="Main" id="main-nav">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#research">WSU Research</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('main-nav');
+
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('nav-open');
+  });
+</script>
+
+
+  <!-- HERO with random image -->
+  <section class="hero-shell">
+    <p class="hero-tagline">
+      WORKING TO DESIGN ADAPTABLE AFFORDABLE <strong>ACCESSIBLE</strong> PORTABLE SHOWERS
+    </p>
+
+    <div class="hero-card">
+      <img
+        src="hero-services-accessible-showers.jpg"
+        alt="Bright, modern living room with soft seating and warm light"
+        class="hero-media"
+      />
+
+      <div class="hero-banner">
+        <span>Hygiene is a Right, Not a Privilege</span>
+      </div>
+
+      <div class="hero-bottom">
+        <p>
+          Portable showers that fit real homes and real caregiving situations, built with accessibility, safety, and dignity at the center. [web:3]
+        </p>
+        <a href="#prototypes" class="btn-primary">See WAT Prototypes</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- Prototypes -->
+    <section id="prototypes">
+      <p class="section-eyebrow">WAT shower prototypes</p>
+      <h2 class="section-title">Prototypes in Active Development</h2>
+      <p class="section-intro">
+        WAT 3 and WAT 4 iterate on the same goal: safer, easier hygiene for people with mobility challenges and the caregivers who support them. [web:3][web:4]
+      </p>
+
+      <div class="card-grid">
+        <article class="card" id="wat-3">
+          <span class="pill">WAT 3</span>
+          <h3>Caregiver-friendly access</h3>
+          <ul>
+            <li>Multiple access points for caregiver positioning around the unit. [web:3]</li>
+            <li>Flexible ADA grab bar mounting options. [web:3]</li>
+            <li>Ramp slope that goes beyond minimum ADA requirements. [web:3]</li>
+            <li>Sensor-enabled base and reservoir for monitoring water levels. [web:3]</li>
+          </ul>
+        </article>
+
+        <article class="card" id="wat-4">
+          <span class="pill">WAT 4</span>
+          <h3>Enhanced sensing & safety</h3>
+          <ul>
+            <li>Pump sensors and automatic shutoff for safer operation. [web:3]</li>
+            <li>Controls reachable from both seated and standing positions. [web:3]</li>
+            <li>Layouts that work with windows and curtains for privacy. [web:3]</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Team with random headshots -->
+    <section id="team">
+      <p class="section-eyebrow">The WAT team</p>
+      <h2 class="section-title">Founders and research partners</h2>
+      <p class="section-intro">
+        Wilson Adaptive brings together lived experience, entrepreneurship, and university research to reimagine accessible hygiene. [web:3][web:4]
+      </p>
+
+      <div class="team-grid">
+        <article class="team-card">
+          <img
+            src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=600&q=80"
+            alt="Portrait of a smiling person in a casual shirt"
+            class="team-photo"
+          />
+          <p class="team-name">Ron Wilson</p>
+          <p class="team-role">Founder</p>
+          <p>
+            Originated the patented portable shower concept and leads product vision grounded in direct caregiving experience. [web:3]
+          </p>
+        </article>
+
+        <article class="team-card">
+          <img
+            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
+            alt="Portrait of a person standing in front of a neutral background"
+            class="team-photo"
+          />
+          <p class="team-name">Wendy Wilson</p>
+          <p class="team-role">Chief Executive Officer</p>
+          <p>
+            Guides strategy, partnerships, and operations as WAT moves from prototype to deployable solutions. [web:3]
+          </p>
+        </article>
+
+        <article class="team-card">
+          <img
+            src="https://images.unsplash.com/photo-1544723795-3fb0b90e8f39?auto=format&fit=crop&w=600&q=80"
+            alt="Portrait of a person in a professional setting"
+            class="team-photo"
+          />
+          <p class="team-name">Dr. Jared Grogan</p>
+          <p class="team-role">WSU Managing Partner</p>
+          <p>
+            Coordinates collaboration between Wilson Adaptive and Wayne State University faculty, students, and clinicians. [web:4]
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Story / mission -->
+    <section id="about">
+      <p class="section-eyebrow">Our story</p>
+      <h2 class="section-title">From TechTown to community impact</h2>
+      <div class="story">
+        <p>
+          Ron Wilson brought his portable shower concept to TechTown Detroit in 2017, sparking a partnership with Wayne State University. [web:3]
+        </p>
+        <p>
+          Today the team tests prototypes with people with disabilities, caregivers, and community agencies that provide mobile hygiene services. [web:3][web:9]
+        </p>
+      </div>
+    </section>
+
+    <section id="mission">
+      <p class="section-eyebrow">Mission</p>
+      <h2 class="section-title">Accessible, adaptable, affordable hygiene</h2>
+      <p class="section-intro">
+        The mission is to deliver portable showers that are adaptable to varied spaces, accessible for users and caregivers, and affordable for families and community programs. [web:6]
+      </p>
+    </section>
+
+    <section id="research">
+      <p class="section-eyebrow">WSU research</p>
+      <h2 class="section-title">Co-design with Wayne State University</h2>
+      <p class="section-intro">
+        Wayne State University partners provide clinical insight, engineering support, and user research so the designs center safety and dignity. [web:4][web:9]
+      </p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>
+      Wilson Adaptive Technologies partners with Wayne State University and Detroit-based organizations to advance accessible hygiene solutions. [web:3][web:4]
+    </p>
+    <p>
+      To collaborate or learn about recruiting opportunities, get in touch through the contact details on the research and mission pages. [web:4][web:6]
+    </p>
+  </footer>
+</body>
+</html>
